@@ -1,0 +1,7 @@
+{
+  "ENV": "prod",
+  "USE_FAKES": "false",
+  "OMDB_KEY": "PASTE_YOUR_OMDB_KEY_HERE",
+  "BOOKINGS_HOST": "6b1852f2024dcaf4a4c1458d.mockapi.io",
+  "BOOKINGS_PATH": "/api/v1"
+}

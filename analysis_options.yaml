@@ -1,0 +1,20 @@
+# R37: flutter analyze must report 0 issues with these rules.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+  language:
+    strict-casts: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    - avoid_print
+    - unawaited_futures
+    - prefer_final_locals
+    - prefer_const_constructors
+    - always_declare_return_types
