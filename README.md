@@ -6,7 +6,7 @@ Flutter-приложение: каталог фильмов из публичн�
 без сети показывается последний сохранённый список.
 
 ![Экран фильма](docs/screenshots/movie_detail.png)
-<!-- TODO: второй скриншот — список «Мои брони»: docs/screenshots/bookings.png -->
+![Мои брони](docs/screenshots/bookings.png)
 
 ## Запуск
 
@@ -31,7 +31,19 @@ bash tool/check_layers.sh            # пусто = слои чистые
 Настоящий вход (dummyjson): демо-пользователи из документации dummyjson.com,
 например `emilys`.
 
+## Релиз (Android)
+
+```powershell
+dart run flutter_launcher_icons            # иконка, адаптивная на Android
+dart run flutter_native_splash:create      # заставка, вкл. Android 12
+# ключ: android/app/upload-keystore.jks + android/key.properties (оба не в git),
+# образец — android/key.properties.example
+flutter build apk --release --dart-define-from-file=env/prod.json
+```
+
 ## Архитектура в пяти строках
+
+Карта «что где лежит» — [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 1. `lib/core/` — `ApiClient` (единственный, кто ходит в сеть), sealed `ApiException`, `Env`, хранилища, общие виджеты 4 состояний.
 2. `lib/features/<movies|bookings|account>/` — модель → репозиторий (interface + Http + Fake) → `ChangeNotifier` → экраны.
@@ -54,10 +66,15 @@ $ dart analyze
 Analyzing lab2...
 No issues found!
 
-$ dart format lib test
-Formatted 86 files (0 changed)
+$ dart format --output=none --set-exit-if-changed .
+Formatted 87 files (0 changed) in 0.20 seconds.
+
+$ bash tool/check_layers.sh
+(пусто — слои чистые)
 ```
-<!-- TODO: заменить выводом `flutter analyze` и `dart format --output=none .` с вашей машины -->
+
+Разбор стектрейса посаженной ошибки — в [docs/trace.md](docs/trace.md)
+(`dart run tool/planted_crash.dart`).
 
 ## Команда
 

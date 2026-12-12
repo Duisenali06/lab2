@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0+3 — 2026-12-12
+
+- Own app icon (adaptive on Android) and a splash screen, including the Android 12 splash API.
+- Release builds are signed with our own key from `android/key.properties` (not in git).
+- `tool/planted_crash.dart` and its read stack trace in `docs/trace.md`.
+
 ## 1.0.1+2 — 2026-12-09
 
 - Sign-in through dummyjson; token in secure storage; the first screen depends on it.

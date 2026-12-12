@@ -25,8 +25,9 @@ Split: by feature. Each person owns at least one feature end-to-end
 Paste `git shortlog -sn` here on the day of the defence.
 
 ```
-(пусто)
+     1  Duisenali06
 ```
+(на 12.12.2026; обновить в день защиты)
 
 ## Decisions
 
